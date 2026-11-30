@@ -34,10 +34,10 @@
 
 
     {{-- FILTER --}}
-    <section class="filter-section reveal" id="filterSection">
-        <div class="container-fluid px-4 px-lg-5 py-lg-5 reveal">
+    <section class="filter-section" id="filterSection">
+        <div class="container-fluid px-4 px-lg-5 py-lg-5">
 
-            <nav class="nav-filter reveal">
+            <nav class="nav-filter">
 
                 @foreach ($categories as $key => $label)
                     @php
@@ -68,8 +68,8 @@
 
 
     {{-- GALLERY: 1 card = 1 project --}}
-    <section class="gallery-section reveal" id="gallerySection">
-        <div class="container-fluid px-4 px-lg-5 py-lg-5 reveal">
+    <section class="gallery-section" id="gallerySection">
+        <div class="container-fluid px-4 px-lg-5 py-lg-5">
             <div id="galleryGrid">
 
                 @if ($paginated->isEmpty())
@@ -79,7 +79,7 @@
                         <p class="empty-desc">{{ __('projects.empty_desc') }}</p>
                     </div>
                 @else
-                    <div class="gallery-container reveal">
+                    <div class="gallery-container">
                         @foreach ($paginated as $item)
                             @php
                                 $translatedTitle = $translateProject($item['title'], $projectTitles);
@@ -140,17 +140,15 @@
 
 
     {{-- PAGINATION --}}
-    @if ($paginated->hasPages())
-        <section class="action-section text-center reveal" id="projectPagination">
+    <section class="action-section text-center" id="projectPagination">
 
-            <div class="container-fluid px-4 px-lg-5 py-lg-5 reveal">
+        <div class="container-fluid px-4 px-lg-5 py-lg-5">
 
-                {{ $paginated->onEachSide(1)->fragment('gallerySection')->links('pagination::bootstrap-5') }}
+            @include('pagination.projects', ['paginator' => $paginated])
 
-            </div>
+        </div>
 
-        </section>
-    @endif
+    </section>
 
 
 
@@ -182,248 +180,66 @@
 
 
     <script>
-        (function() {
-            'use strict';
-
-            const gallery = document.getElementById('galleryGrid');
-            const pagination = document.getElementById('projectPagination');
-
-            if (!gallery || !pagination) return;
-
-            let activeRequest = null;
-
-            // PRELOAD GAMBAR SEBELUM DIGANTI
-            async function preloadImages(container) {
-                const images = Array.from(
-                    container.querySelectorAll('.gallery-item img')
-                );
-
-                const loading = images.map(img => {
-                    return new Promise(resolve => {
-                        const src = img.getAttribute('src');
-
-                        if (!src) {
-                            resolve();
-                            return;
-                        }
-
-                        const preloader = new Image();
-
-                        preloader.onload = resolve;
-                        preloader.onerror = resolve;
-                        preloader.src = src;
-
-                        if (preloader.complete) resolve();
-                    });
-                });
-
-                // Batasi waktu tunggu gambar
-                await Promise.race([
-                    Promise.all(loading),
-                    new Promise(resolve => setTimeout(resolve, 2500))
-                ]);
-            }
-
-            // UPDATE KARTU TANPA MENGGANTI ELEMEN UTAMA
-            function updateGallery(newGallery) {
-                const currentContainer = gallery.querySelector(
-                    '.gallery-container'
-                );
-
-                const nextContainer = newGallery.querySelector(
-                    '.gallery-container'
-                );
-
-                if (!currentContainer || !nextContainer) {
-                    gallery.innerHTML = newGallery.innerHTML;
-                    return;
-                }
-
-                const currentCards = Array.from(
-                    currentContainer.querySelectorAll(':scope > .gallery-item')
-                );
-
-                const nextCards = Array.from(
-                    nextContainer.querySelectorAll(':scope > .gallery-item')
-                );
-
-                nextCards.forEach((nextCard, index) => {
-                    let card = currentCards[index];
-
-                    if (!card) {
-                        card = nextCard.cloneNode(true);
-                        currentContainer.appendChild(card);
-                    } else {
-                        // Perbarui atribut project
-                        Array.from(card.attributes).forEach(attr => {
-                            if (!nextCard.hasAttribute(attr.name)) {
-                                card.removeAttribute(attr.name);
-                            }
-                        });
-
-                        Array.from(nextCard.attributes).forEach(attr => {
-                            card.setAttribute(attr.name, attr.value);
-                        });
-
-                        // Ganti isi kartu tanpa menghapus event di elemen utama
-                        card.innerHTML = nextCard.innerHTML;
-                    }
-
-                    card.hidden = false;
-                    card.classList.add('is-ready');
-
-                    card.querySelectorAll('img').forEach(img => {
-                        img.classList.add('loaded');
-                    });
-
-                    // Animasi lembut pada kartu baru
-                    if (typeof card.animate === 'function') {
-                        card.animate(
-                            [{
-                                    opacity: 0.88
-                                },
-                                {
-                                    opacity: 1
-                                }
-                            ], {
-                                duration: 220,
-                                easing: 'ease-out'
-                            }
-                        );
-                    }
-                });
-
-                // Sembunyikan slot yang tidak digunakan
-                currentCards.slice(nextCards.length).forEach(card => {
-                    card.hidden = true;
-                });
-            }
-
-            // AJAX PAGINATION
-            async function loadProjectPage(url, pushHistory = true) {
-
-                // Batalkan request sebelumnya jika klik cepat
-                if (activeRequest) {
-                    activeRequest.abort();
-                }
-
-                const controller = new AbortController();
-                activeRequest = controller;
-
+        (() => {
+            const ids = ['filterSection', 'galleryGrid', 'projectPagination'];
+            let pending;
+            async function navigate(url, push = true) {
+                pending?.abort();
+                const request = new AbortController();
+                pending = request;
+                const grid = document.getElementById('galleryGrid');
+                grid.setAttribute('aria-busy', 'true');
                 try {
                     const response = await fetch(url, {
-                        method: 'GET',
+                        signal: request.signal,
                         headers: {
                             'X-Requested-With': 'XMLHttpRequest'
-                        },
-                        signal: controller.signal
+                        }
                     });
-
-                    if (!response.ok) {
-                        throw new Error('Gagal memuat project');
-                    }
-
-                    const html = await response.text();
-
-                    const parser = new DOMParser();
-
-                    const doc = parser.parseFromString(
-                        html,
-                        'text/html'
-                    );
-
-                    const newGallery = doc.getElementById('galleryGrid');
-                    const newPagination = doc.getElementById(
-                        'projectPagination'
-                    );
-
-                    if (!newGallery) {
-                        throw new Error('Gallery tidak ditemukan');
-                    }
-
-                    // Gallery lama tetap tampil saat gambar baru dimuat
-                    await preloadImages(newGallery);
-
-                    if (controller.signal.aborted) return;
-
-                    // Update gallery
-                    updateGallery(newGallery);
-
-                    // Update nomor pagination dan jumlah hasil
-                    pagination.innerHTML = newPagination ?
-                        newPagination.innerHTML :
-                        '';
-
-                    // Update URL tanpa reload
-                    if (pushHistory) {
-                        const target = new URL(url, window.location.href);
-
-                        history.pushState({
-                                projectPagination: true
-                            },
-                            '',
-                            target.pathname + target.search + target.hash
-                        );
-
-                        // Scroll halus ke gallery
-                        document.getElementById('gallerySection')
-                            ?.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'start'
-                            });
-                    }
-
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+                    const parts = ids.map(id => [document.getElementById(id), doc.getElementById(id)]);
+                    if (parts.some(([a, b]) => !a || !b)) throw new Error('Missing fragment');
+                    const images = [...doc.querySelectorAll('#galleryGrid .gallery-item img')];
+                    await Promise.race([Promise.all(images.map(img => new Promise(resolve => {
+                        const pre = new Image();
+                        pre.onload = pre.onerror = resolve;
+                        pre.src = img.src;
+                        if (pre.complete) resolve();
+                    }))), new Promise(resolve => setTimeout(resolve, 2000))]);
+                    if (request.signal.aborted) return;
+                    parts.forEach(([a, b]) => {
+                        a.innerHTML = b.innerHTML;
+                    });
+                    grid.querySelectorAll('.gallery-item img').forEach(img => {
+                        if (img.complete && img.naturalWidth) {
+                            img.classList.add('loaded');
+                            img.parentElement.classList.add('is-ready');
+                        }
+                    });
+                    if (push) history.pushState({
+                        projects: true
+                    }, '', url);
                 } catch (error) {
-                    if (error.name !== 'AbortError') {
-                        console.error('Pagination AJAX:', error);
-                    }
+                    if (error.name !== 'AbortError') window.location.assign(url);
                 } finally {
-                    if (activeRequest === controller) {
-                        activeRequest = null;
+                    if (pending === request) {
+                        pending = null;
+                        grid.removeAttribute('aria-busy');
                     }
                 }
             }
-
-            // TANGKAP KLIK PAGINATION
-            document.addEventListener('click', function(event) {
-
-                if (!(event.target instanceof Element)) return;
-
+            document.addEventListener('click', event => {
+                if (!(event.target instanceof Element) || event.button !== 0 || event.ctrlKey || event
+                    .metaKey || event.shiftKey || event.altKey) return;
                 const link = event.target.closest(
-                    '#projectPagination a.page-link'
-                );
-
-                if (!link || !link.href) return;
-
-                // Izinkan membuka tab baru
-                if (
-                    event.button !== 0 ||
-                    event.ctrlKey ||
-                    event.metaKey ||
-                    event.shiftKey ||
-                    event.altKey
-                ) {
-                    return;
-                }
-
-                const target = new URL(link.href);
-
-                if (target.origin !== window.location.origin) return;
-
+                    '#filterSection a.filter-link, #projectPagination a.page-link');
+                if (!link || link.origin !== location.origin) return;
                 event.preventDefault();
                 event.stopImmediatePropagation();
-
-                loadProjectPage(target.href);
-
+                navigate(link.href);
             }, true);
-
-            // SUPPORT TOMBOL BACK / FORWARD BROWSER
-            window.addEventListener('popstate', function() {
-                loadProjectPage(window.location.href, false);
-            });
-
+            window.addEventListener('popstate', () => navigate(location.href, false));
         })();
     </script>
-
-
 @endsection

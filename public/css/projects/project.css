@@ -825,61 +825,44 @@ body.viewer-open {
     }
 }
 
-/* =========================================
-   SMOOTH PROJECT PAGINATION
-========================================= */
-
-/* Transisi antarhalaman */
-@view-transition {
-    navigation: auto;
+/* Custom project pagination */
+#galleryGrid,
+.gallery-container {
+    animation: none;
+    transition: none;
 }
-
-/* Animasi khusus area gallery */
-#galleryGrid {
-    view-transition-name: project-gallery;
+.project-pagination-summary {
+    text-align: center;
+    color: var(--text-grey);
+    margin-bottom: 16px;
+    font-size: 0.9rem;
 }
-
-/* Animasi halaman */
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation-duration: 0.25s;
-    animation-timing-function: ease-in-out;
+.project-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
 }
-
-/* Gallery lama keluar */
-::view-transition-old(project-gallery) {
-    animation: galleryFadeOut 0.18s ease-in both;
+#projectPagination .page-link {
+    border: 1px solid var(--border-soft);
+    background: var(--bg-surface);
+    color: var(--text-dark);
+    font-weight: 600;
 }
-
-/* Gallery baru masuk */
-::view-transition-new(project-gallery) {
-    animation: galleryFadeIn 0.3s ease-out both;
+#projectPagination .page-link.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
 }
-
-@keyframes galleryFadeOut {
-    to {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
+#projectPagination a.page-link:hover {
+    border-color: var(--primary);
+    color: var(--primary);
 }
-
-@keyframes galleryFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+#projectPagination .page-link.disabled {
+    opacity: 0.4;
+    cursor: default;
 }
-
-/* Aksesibilitas */
-@media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(root),
-    ::view-transition-new(root),
-    ::view-transition-old(project-gallery),
-    ::view-transition-new(project-gallery) {
-        animation: none;
-    }
+#projectPagination .page-gap {
+    padding: 0 4px;
 }

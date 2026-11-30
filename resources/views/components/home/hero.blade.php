@@ -12,6 +12,22 @@
             'img' => 'images/hero/hero-3.png',
             'key' => 'construction',
         ],
+        [
+            'img' => 'images/hero/hero-4.png',
+            'key' => 'project_area',
+        ],
+        [
+            'img' => 'images/hero/hero-5.png',
+            'key' => 'batching_plant',
+        ],
+        [
+            'img' => 'images/hero/hero-6.png',
+            'key' => 'heavy_equipment',
+        ],
+        [
+            'img' => 'images/hero/hero-7.png',
+            'key' => 'workshop',
+        ],
     ];
 @endphp
 
