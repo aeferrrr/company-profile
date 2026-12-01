@@ -94,6 +94,7 @@
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="{{ asset('js/app.js') }}"></script>
     <script src="{{ asset('js/project.js') }}"></script>
+    <script src="{{ asset('js/about.js') }}"></script>
     <script src="{{ asset('js/organization.js') }}"></script>
     <script src="{{ asset('js/animasi.js') }}"></script>
     @stack('scripts')

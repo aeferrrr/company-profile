@@ -1,4 +1,3 @@
-
 <?php
 
 return [
@@ -12,7 +11,7 @@ return [
     'intro_image_alt' => 'PT KPCM Industrial Estate Office',
     'intro_content_1' => 'established in 2011, is a pioneer in integrated industrial estate development, driving national economic progress through world-class infrastructure.',
     'intro_content_2' => 'We empower businesses to navigate the global challenges of the 21st century through innovative management and a dynamic business ecosystem.',
-
+    'established' => 'Established',
     // VISION & MISSION
     'vision_title' => 'Our Vision',
     'vision_desc' => 'To become a leading developer of sustainable and innovative industrial solutions, creating long-term value for clients, partners, and the industrial sector.',

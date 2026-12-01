@@ -1,209 +1,245 @@
-/* =====================================================
-   ABOUT PAGE — Stylesheet
-   -----------------------------------------------------
-   Hanya berisi style khusus halaman About.
-   Yang sudah ada di global.css TIDAK diulang di sini:
-   - .section-padding (+ responsive-nya)
-   - .section-label, .section-label-line, .section-label-text
-   - .card-surface (background, border, radius, shadow, hover)
-   - h1–h6 (font, warna, ukuran), warna, radius, shadow
-   - keyframes fadeInUp / fadeIn
-
-   Daftar isi
-   1. Layout
-   2. Reveal (animasi scroll)
-   3. Intro (Who We Are)
-   4. Cards
-   5. Responsive
-===================================================== */
-
-
-/* =====================================================
-   1. LAYOUT
-===================================================== */
-.section-alt {
-    background: #f1f3f7;
-    border-block: 1px solid var(--border-soft);
+/* About page — scoped, native CSS; global.css must load first. */
+.about-page,
+.about-page * {
+    box-sizing: border-box;
 }
-
-/* Batasi lebar konten di layar besar */
-.section-padding > .container-fluid {
-    max-width: 1240px;
+.about-page {
+    overflow: clip;
+}
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page p,
+.about-page figure {
+    margin: 0;
+}
+.about-shell {
+    width: min(1240px, calc(100% - 96px));
     margin-inline: auto;
 }
-
-.intro-grid,
-.grid-2,
-.grid-4,
-.work-grid {
+.about-page h2 {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    letter-spacing: -0.025em;
+}
+.about-page p {
+    color: var(--text-grey);
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+.about-intro {
     display: grid;
-    gap: 24px;
-}
-
-.intro-grid {
-    grid-template-columns: 1fr 1.2fr;
-    gap: 64px;
+    grid-template-columns: 1fr 1.05fr;
     align-items: center;
+    gap: clamp(32px, 6vw, 88px);
 }
-
-.grid-2,
-.work-grid {
-    grid-template-columns: repeat(2, 1fr);
+#about-intro {
+    scroll-margin-top: 100px;
 }
-
-.grid-4 {
-    grid-template-columns: repeat(4, 1fr);
+.about-photo {
+    position: relative;
+    padding: 0 20px 24px 0;
 }
-
-.section-heading {
-    max-width: 640px;
-    margin: 0 auto 48px;
-    text-align: center;
+.about-photo::before {
+    content: "";
+    position: absolute;
+    inset: 24px 0 0 24px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-lg);
+    z-index: -1;
 }
-
-.section-heading h2 {
-    margin-bottom: 0;
-}
-
-
-/* =====================================================
-   2. REVEAL
-   Class .visible ditambahkan oleh js/about.js
-===================================================== */
-.reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-
-/* =====================================================
-   3. INTRO (Who We Are)
-===================================================== */
-.img-box {
-    overflow: hidden;
-    aspect-ratio: 5 / 4;
+.about-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5/4;
+    object-fit: cover;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
 }
-
-.img-box img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.about-photo figcaption {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: var(--primary);
+    color: white;
+    padding: 20px 32px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-blue);
 }
-
-.intro-grid h2 {
+.about-photo figcaption strong {
+    display: block;
+    font-family: Montserrat, sans-serif;
+    font-size: 2.6rem;
+    line-height: 1.1;
+}
+.about-photo figcaption span {
+    font-size: 0.85rem;
+}
+.about-copy h2 {
     margin-bottom: 24px;
 }
-
-.intro-grid p {
-    max-width: 60ch;
-    margin-bottom: 16px;
-    line-height: 1.8;
-    color: var(--text-grey);
+.about-copy p + p {
+    margin-top: 16px;
 }
-
-.intro-grid p:last-child {
-    margin-bottom: 0;
-}
-
-.intro-grid strong {
+.about-copy strong {
     color: var(--text-dark);
 }
-
-
-/* =====================================================
-   4. CARDS
-   Tampilan dasar & hover dari .card-surface (global).
-   Di sini hanya padding, ikon, dan teks.
-===================================================== */
-.card-mini,
-.work-box {
-    padding: 32px;
+.about-direction {
+    background: #eef2f8;
 }
-
-/* Gabungkan transisi reveal dengan transisi hover card */
-.card-surface.reveal {
-    transition: opacity 0.6s ease-out, transform 0.3s ease,
-                border-color 0.3s ease, box-shadow 0.3s ease;
+.about-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
 }
-
-/* Pertahankan efek hover (kalau tidak, .reveal.visible menimpa transform-nya) */
-.card-surface.reveal.visible:hover {
-    transform: translateY(-4px);
+.about-direction-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-xl);
+    padding: clamp(28px, 4vw, 56px);
 }
-
-.card-mini i {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    margin-bottom: 20px;
-    font-size: 1.5rem;
-    color: var(--samsung-blue);
-    background: var(--samsung-blue-glow);
-    border-radius: 14px;
+.about-direction-card:first-child {
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+    color: white;
 }
-
-.card-mini h3,
-.work-box h3 {
-    margin-bottom: 12px;
-    font-size: 1.25rem;
+.about-direction-card:first-child h2,
+.about-direction-card:first-child p {
+    color: white;
 }
-
-.card-mini p,
-.work-box p {
-    margin: 0;
+.about-direction-card h2 {
+    margin-block: 24px 14px;
+}
+.about-icon {
+    width: 44px;
+    height: 44px;
+    color: var(--primary);
+    display: block;
+}
+.about-direction-card:first-child .about-icon {
+    color: white;
+}
+.about-index {
+    position: absolute;
+    right: 24px;
+    top: 18px;
+    font-family: Montserrat, sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    opacity: 0.3;
+}
+.about-heading {
+    text-align: center;
+    margin-bottom: 44px;
+}
+.about-values {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg-surface);
+}
+.about-value {
+    position: relative;
+    padding: 36px 24px;
+    border-right: 1px solid var(--border-soft);
+    transition: background 0.25s ease;
+}
+.about-value:last-child {
+    border-right: 0;
+}
+.about-value:hover {
+    background: #eef2ff;
+}
+.about-value h3 {
+    margin-block: 26px 12px;
+    font-size: 1.2rem;
+    overflow-wrap: anywhere;
+}
+.about-value p {
     font-size: 0.95rem;
-    line-height: 1.7;
-    color: var(--text-grey);
 }
-
-
-/* =====================================================
-   5. RESPONSIVE
-   (padding section sudah diatur global)
-===================================================== */
-
-/* ── Tablet (≤ 992px) ── */
+.about-work {
+    background: #eef2f8;
+}
+.about-story {
+    overflow: hidden;
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+.about-story img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/8;
+    object-fit: cover;
+}
+.about-story-copy {
+    padding: clamp(24px, 3vw, 40px);
+}
+.about-story-copy h2 {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    margin-bottom: 16px;
+}
+.about-page.about-motion .about-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s ease;
+}
+.about-page.about-motion .about-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
 @media (max-width: 992px) {
-    .intro-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
+    .about-shell {
+        width: calc(100% - 56px);
     }
-
-    .img-box { aspect-ratio: 16 / 10; }
-
-    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .about-intro {
+        grid-template-columns: 1fr;
+    }
+    .about-photo img {
+        aspect-ratio: 16/10;
+    }
+    .about-values {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .about-value:nth-child(2) {
+        border-right: 0;
+    }
+    .about-value:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--border-soft);
+    }
 }
-
-/* ── Mobile (≤ 768px) ── */
-@media (max-width: 768px) {
-    .grid-2,
-    .work-grid { grid-template-columns: 1fr; }
-
-    .section-heading { margin-bottom: 32px; }
+@media (max-width: 640px) {
+    .about-shell {
+        width: calc(100% - 40px);
+    }
+    .about-pair,
+    .about-values {
+        grid-template-columns: 1fr;
+    }
+    .about-value {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-soft);
+    }
+    .about-value:last-child {
+        border-bottom: 0;
+    }
+    .about-photo figcaption {
+        padding: 14px 22px;
+    }
+    .about-photo figcaption strong {
+        font-size: 2rem;
+    }
+    .about-heading {
+        margin-bottom: 28px;
+    }
 }
-
-/* ── Mobile kecil (≤ 576px) ── */
-@media (max-width: 576px) {
-    .grid-4 { grid-template-columns: 1fr; }
-
-    .card-mini,
-    .work-box { padding: 24px; }
-}
-
-/* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
-    .reveal {
+    .about-page.about-motion .about-reveal {
         opacity: 1;
         transform: none;
         transition: none;

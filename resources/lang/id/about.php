@@ -1,4 +1,3 @@
-
 <?php
 
 return [
@@ -12,7 +11,7 @@ return [
     'intro_image_alt' => 'Kantor PT KPCM Industrial Estate',
     'intro_content_1' => 'didirikan pada tahun 2011, merupakan pelopor pengembangan kawasan industri terpadu yang mendorong kemajuan ekonomi nasional melalui infrastruktur kelas dunia.',
     'intro_content_2' => 'Kami memberdayakan perusahaan untuk menghadapi tantangan global abad ke-21 melalui inovasi manajemen dan ekosistem bisnis yang dinamis.',
-
+    'established' => 'Didirikan',
     // VISION & MISSION
     'vision_title' => 'Visi',
     'vision_desc' => 'Menjadi pengembang terkemuka solusi industri berkelanjutan dan inovatif untuk menciptakan nilai jangka panjang bagi klien, mitra, dan sektor industri.',

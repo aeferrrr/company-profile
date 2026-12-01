@@ -1,4 +1,3 @@
-
 <?php
 
 return [
@@ -12,7 +11,7 @@ return [
     'intro_image_alt' => 'PT KPCM Industrial Estate 사무실',
     'intro_content_1' => '2011년에 설립된 통합 산업단지 개발 선도 기업으로, 세계적 수준의 인프라를 통해 인도네시아 국가 경제 발전에 기여하고 있습니다.',
     'intro_content_2' => '당사는 혁신적인 경영 방식과 역동적인 비즈니스 생태계를 바탕으로 기업들이 21세기 글로벌 시장의 도전에 효과적으로 대응할 수 있도록 지원합니다.',
-
+    'established' => '설립 연도',
     // VISION & MISSION
     'vision_title' => '비전',
     'vision_desc' => '지속 가능하고 혁신적인 산업 솔루션을 제공하는 선도 기업으로 성장하여 고객, 협력사 및 산업 전반에 장기적인 가치를 창출합니다.',
